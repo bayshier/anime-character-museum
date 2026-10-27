@@ -10,7 +10,7 @@
 - **主题曲**：99/119 部内嵌（`assets/themes.js`，来自 AnimeThemes 开放档案），其余 YouTube 跳转兜底
 - **全息闪卡**：档案弹窗内实时生成（`assets/holocard.js`），支持翻面/缩放/自动旋转/PNG 下载（超采样 2100px）
 - **搜索**：导航栏输入框，按人物中/日/英名、作品、声优、原作者、台词实时过滤
-- **UI**：动漫 App 风（深空夜色 + 樱粉/紫/青渐变 + 玻璃拟态），样式全部在 `assets/styles.css`
+- **UI**：昭和复古印刷风（2026-10-27 改版：米黄纸底 + 朱红/墨/藏青/芥末旧油墨四色 + 放射线 + 日之丸「入場無料」+ 贴纸框展品卡），样式全部在 `assets/styles.css`；改版选型过程与三方向初稿存 `design-demos/`（`directions.md` 六候选、`direction-approved.md` 用户选定 dir-1 昭和复古印刷）
 - **线上**：https://bayshier.github.io/anime-character-museum/ （GitHub Pages，master 分支根目录）
 
 ## 架构（纯静态，零构建）
@@ -21,7 +21,8 @@ assets/characters.js  297 条展品内容包（由 tools/build_characters.py 生
 assets/themes.js      99 条主题曲数据（由 tools/build_themes.py 生成）
 assets/museum.js      展厅渲染 / 搜索 / 档案弹窗 / 主题曲自动播放
 assets/holocard.js    全息闪卡查看器（改编自 holo-card-studio, MIT）
-assets/styles.css     全部样式（动漫 App 风）
+assets/styles.css     全部样式（昭和复古印刷风）
+assets/fonts/         本地字体子集（ZCOOL XiaoWei/Noto Serif SC 900 按固定 UI 用字裁剪 + Archivo Narrow 拉丁，共 58KB，零 CDN；动态中文走系统字体避免缺字混排）
 exhibits/*.jpg        214 张展品图（920×1380，4× Lanczos + 锐化，源自 AniList）
 vendor/               本地化的 three.module.js 与 postprocessing 插件（勿依赖 CDN）
 tools/                策展管线脚本（见下）
@@ -55,6 +56,7 @@ tools/                策展管线脚本（见下）
 - **人物 id 撞车**：同一名字在不同作品会撞（如多个 Madoka）——用 media 归属校验区分
 - **文案混入英文词**：AI 策展的中文文案要跑 `[A-Za-z]{4,}` 扫描（`build_characters.py` 已内置 TEXT_FIXUPS 修正层，新批词条要人工过一遍）
 - **缓存破坏**：改任何资产都要 bump `index.html` 的 `?v=` 参数
+- **file:// 本地验证**：`holocard.js` 的动态 import 在 file:// 下因 CORS 必然失败，属协议限制非 bug——本地验证全息闪卡用 `python -m http.server` 走 HTTP
 - **网络**：本机 github.com:443 间歇拦截（push 用重试循环）；Jikan API 被墙（用 AniList 替代）
 
 ## 待办 / 路线图

@@ -1,0 +1,30 @@
+/* 本地字体子集 · 由 Google Fonts css2 API text= 参数裁剪生成(2026-10-27)
+   ZCOOL XiaoWei / Noto Serif SC 900 只含固定 UI 用字;动态中文(人名/台词)走系统字体,避免缺字混排 */
+@font-face {
+  font-family: "ZCOOL XiaoWei";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("zcool-xiaowei-subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("noto-serif-sc-900-subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Archivo Narrow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("archivo-narrow-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Archivo Narrow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("archivo-narrow-700-latin.woff2") format("woff2");
+}

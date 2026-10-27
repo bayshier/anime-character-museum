@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>经典动漫人物博物馆 · Anime Character Museum</title>
 <meta name="description" content="免费开放的经典动漫人物线上博物馆：数百位人物展品，五座年代展厅，主题曲点开即播，全息闪卡可下载。">
-<link rel="stylesheet" href="assets/styles.css?v=221">
+<link rel="stylesheet" href="assets/styles.css?v=300">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=300">
 <script type="importmap">
 {
   "imports": {
@@ -18,28 +19,32 @@
 <body>
 
 <header class="hall-hero">
-  <div class="hero-inner">
-    <p class="hero-eyebrow">✦ FREE ADMISSION · 免费参观 · 无需账号 · 无广告 ✦</p>
-    <h1>经典动漫人物博物馆</h1>
-    <p class="hero-en">ANIME CHARACTER MUSEUM · SINCE 1980</p>
-    <p class="hero-intro">
-      一座为怀旧与热爱而建的线上展馆。这里陈列 1980 年代至今照亮荧屏的
-      <b><span id="intro-count">…</span> 位经典人物</b>，五座年代展厅，每件展品都配有中文展签、主题曲与讲解词。
-      每件展品都能生成一张可下载收藏的全息闪卡 ✨
-    </p>
-    <div class="hero-stats" id="stats"></div>
+  <div class="rays"></div>
+  <div class="poster">
+    <div class="poster-inner">
+      <div class="hinomaru"><span>入場無料</span></div>
+      <p class="hero-eyebrow">免费参观 · 无需账号 · 无广告</p>
+      <h1>经典动漫<br>人物<b>博物馆</b></h1>
+      <p class="hero-en">ANIME CHARACTER MUSEUM · SINCE 1980</p>
+      <p class="hero-intro">
+        一座为怀旧与热爱而建的线上展馆。这里陈列 1980 年代至今照亮荧屏的
+        <b><span id="intro-count">…</span> 位经典人物</b>，五座年代展厅，每件展品都配有中文展签、主题曲与讲解词。
+        每件展品都能生成一张可下载收藏的全息闪卡。
+      </p>
+      <div class="hero-stats" id="stats"></div>
+    </div>
   </div>
 </header>
 
 <nav class="hall-nav" aria-label="展厅导航">
-  <button class="hall-tab is-active" data-hall="all">🏛️ 全部展品</button>
-  <button class="hall-tab" data-hall="80s">📺 80年代馆</button>
-  <button class="hall-tab" data-hall="90s">💿 90年代馆</button>
-  <button class="hall-tab" data-hall="00s">📼 00年代馆</button>
-  <button class="hall-tab" data-hall="10s">📱 10年代馆</button>
-  <button class="hall-tab" data-hall="20s">🌐 20年代馆</button>
+  <button class="hall-tab is-active" data-hall="all">全部展品<i>ALL</i></button>
+  <button class="hall-tab" data-hall="80s">80年代馆<i>1980s</i></button>
+  <button class="hall-tab" data-hall="90s">90年代馆<i>1990s</i></button>
+  <button class="hall-tab" data-hall="00s">00年代馆<i>2000s</i></button>
+  <button class="hall-tab" data-hall="10s">10年代馆<i>2010s</i></button>
+  <button class="hall-tab" data-hall="20s">20年代馆<i>2020s</i></button>
   <input type="search" id="search" class="search-box" autocomplete="off"
-         placeholder="🔍 搜索人物 / 作品 / 声优…" aria-label="搜索展品">
+         placeholder="搜索人物 / 作品 / 声优…" aria-label="搜索展品">
 </nav>
 
 <main>
@@ -64,11 +69,11 @@
         <div class="figure-view" id="figure-flat">
           <img id="archive-img" src="" alt="">
         </div>
-        <span class="figure-label">🖼️ 档案立绘</span>
+        <span class="figure-label">档案立绘</span>
       </div>
       <div class="figure-cell">
         <div class="figure-view" id="figure-holo" hidden></div>
-        <span class="figure-label" id="holo-label" hidden>✨ 全息闪卡 · 移入暂停 · 拖动看流光</span>
+        <span class="figure-label" id="holo-label" hidden>全息闪卡 · 移入暂停 · 拖动看流光</span>
         <div class="holo-btns" id="holo-btns" hidden>
           <button id="holo-flip" title="翻面看背面铭牌">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -87,19 +92,19 @@
       <p class="archive-names"><span id="archive-jp"></span><span id="archive-en"></span></p>
       <dl class="archive-facts" id="archive-facts"></dl>
       <div class="archive-section">
-        <h3>🔍 观察一下</h3>
+        <h3>观察一下</h3>
         <p id="archive-feature"></p>
       </div>
       <div class="archive-section">
-        <h3>🗣️ 讲解词</h3>
+        <h3>讲解词</h3>
         <p id="archive-intro"></p>
       </div>
       <div class="archive-section" id="archive-quote-wrap">
-        <h3>💬 名台词</h3>
+        <h3>名台词</h3>
         <p class="archive-quote" id="archive-quote"></p>
       </div>
       <div class="archive-section" id="archive-theme-wrap">
-        <h3>🎵 主题曲</h3>
+        <h3>主题曲</h3>
         <video id="archive-theme-video" controls loop preload="auto" playsinline></video>
         <p class="theme-song" id="archive-theme-song"></p>
         <p class="theme-hint" id="archive-theme-hint" hidden>浏览器不允许自动出声，已静音自动播放——点视频控件解除静音。</p>
@@ -112,6 +117,6 @@
 
 <script src="assets/characters.js?v=222"></script>
 <script src="assets/themes.js?v=221"></script>
-<script src="assets/museum.js?v=222"></script>
+<script src="assets/museum.js?v=300"></script>
 </body>
 </html>

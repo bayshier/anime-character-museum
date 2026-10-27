@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经典动漫人物博物馆 · 日式杂志密排(方向初稿 2)</title>
+<!-- dir-2 · 秒数轮盘|东亚区 #12 日式生活杂志密排(POPEYE/BRUTUS 血统) ·
+     色彩论证:白纸黑字是杂志本体;黄色马克笔是日杂划重点的手势;红蓝是编辑部校对笔色。
+     五座年代馆=五本特辑。字体:Noto Serif SC 900(标题)+ Noto Sans SC(正文)+ Archivo Narrow(书眉/数据)+ Long Cang(手写注解) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo+Narrow:wght@500;600;700&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --paper:#FDFCF8; --ink:#141414; --ink-dim:#555; --hair:#CFCDC6;
+  --marker:#FFE24A; --red:#C0392B; --blue:#2C5F9E;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --en:"Archivo Narrow","Noto Sans SC",sans-serif;
+  --hand:"Long Cang",cursive;
+}
+html { font-synthesis:none; }
+body { background:var(--paper); color:var(--ink); font-family:var(--sans);
+  font-size:16px; line-height:1.8; line-break:strict; min-height:100vh; border-top:6px solid var(--ink); }
+a { color:var(--blue); text-decoration:none; }
+a:hover { text-decoration:underline; text-underline-offset:3px; }
+.en { font-family:var(--en); }
+.mk { background:linear-gradient(transparent 62%, var(--marker) 62%, var(--marker) 92%, transparent 92%); }
+
+/* ---------- 书眉 ---------- */
+.masthead { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;
+  max-width:1120px; margin:0 auto; padding:12px 20px 10px; border-bottom:2.5px solid var(--ink); }
+.masthead .logo { font-family:var(--en); font-weight:700; font-size:14px; letter-spacing:.26em; }
+.masthead .issue { font-size:12px; color:var(--ink-dim); }
+.masthead .issue b { color:var(--red); font-weight:700; }
+
+/* ---------- 封面特辑 ---------- */
+.hall-hero { max-width:1120px; margin:0 auto; padding:44px 20px 34px; }
+.hero-kicker { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.hero-kicker .tag { background:var(--ink); color:var(--paper); font-family:var(--en); font-weight:600;
+  font-size:12px; letter-spacing:.22em; padding:3px 12px; }
+.hero-kicker .hand { font-family:var(--hand); font-size:19px; color:var(--red); }
+.hall-hero h1 { font-family:var(--serif); font-weight:900; font-size:clamp(34px,5.4vw,58px);
+  line-height:1.22; letter-spacing:.01em; text-wrap:balance; }
+.hero-cols { display:grid; grid-template-columns:1.4fr 1fr; gap:28px; margin-top:22px; align-items:start; }
+.hero-cols .lead { color:#333; font-size:15px; }
+.hero-cols .lead b { font-family:var(--serif); font-weight:900; }
+.datagrid { border:2.5px solid var(--ink); background:#fff; }
+.datagrid > div { display:flex; justify-content:space-between; align-items:baseline;
+  padding:6px 12px; border-bottom:1.5px solid var(--ink); font-size:13px; }
+.datagrid > div:last-child { border-bottom:none; }
+.datagrid .k { color:var(--ink-dim); }
+.datagrid .v { font-family:var(--en); font-weight:700; font-size:17px; font-variant-numeric:tabular-nums; }
+.datagrid .v.hot { background:var(--marker); padding:0 6px; }
+
+/* ---------- 目录导航 ---------- */
+.hall-nav { position:sticky; top:0; z-index:20; background:var(--paper);
+  border-top:2.5px solid var(--ink); border-bottom:2.5px solid var(--ink);
+  display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 16px; }
+.hall-tab { font-family:var(--serif); font-weight:900; font-size:14.5px; color:var(--ink);
+  background:#fff; border:2px solid var(--ink); padding:6px 15px; cursor:pointer;
+  transition:background .15s; }
+.hall-tab i { font-style:normal; font-family:var(--en); font-weight:600; font-size:12px;
+  margin-right:6px; color:var(--red); }
+.hall-tab:hover { background:var(--marker); }
+.hall-tab.is-active { background:var(--ink); color:var(--paper); }
+.hall-tab.is-active i { color:var(--marker); }
+.search-box { font:inherit; font-size:14.5px; color:var(--ink); background:#fff;
+  border:none; border-bottom:2px solid var(--ink); padding:6px 4px; width:220px; outline:none; }
+.search-box:focus { border-bottom-color:var(--red); }
+.search-box::placeholder { color:#9B988F; }
+.search-empty { text-align:center; color:var(--ink-dim); font-size:15px;
+  border:2px dashed var(--hair); padding:42px 20px; }
+.search-empty b { color:var(--red); }
+
+/* ---------- 特辑页 ---------- */
+.halls { max-width:1120px; margin:0 auto; padding:38px 20px 60px; }
+.hall-section { margin-bottom:60px; }
+.hall-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.hall-no { font-family:var(--en); font-weight:700; font-size:12px; letter-spacing:.24em;
+  background:var(--red); color:#fff; padding:2px 10px; }
+.hall-title { font-family:var(--serif); font-weight:900; font-size:30px; }
+.hall-title .mk { padding:0 2px; }
+.hall-sub { font-family:var(--en); font-weight:600; font-size:12px; letter-spacing:.28em; color:var(--ink-dim); }
+.hall-lead { display:grid; grid-template-columns:1.6fr 1fr; gap:24px; align-items:start; margin-top:10px; }
+.hall-desc { color:var(--ink-dim); font-size:14px; }
+.hall-desc b { color:var(--ink); font-variant-numeric:tabular-nums; }
+.hall-section .datagrid > div { padding:4px 10px; font-size:12px; }
+.hall-section .datagrid .v { font-size:15px; }
+.hall-rule { border:none; border-top:1.5px solid var(--ink); margin:16px 0 22px; }
+.grid { display:grid; gap:22px 14px; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); }
+
+/* ---------- 展品卡:图鉴格 ---------- */
+.case { position:relative; cursor:pointer; border:0; background:none; text-align:left;
+  color:inherit; font:inherit; padding:0; }
+.case-thumb { display:block; border:1.5px solid var(--hair); background:#fff; padding:5px; transition:border-color .18s; }
+.case-photo { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#EFEDE6; }
+.case:hover .case-thumb { border-color:var(--ink); }
+.case:hover .case-photo { filter:saturate(1.08); }
+.case-caption { display:block; margin-top:8px; }
+.case-no { font-family:var(--en); font-weight:600; font-size:12px; letter-spacing:.1em;
+  color:var(--red); font-variant-numeric:tabular-nums; }
+.case-name { display:block; font-family:var(--serif); font-weight:900; font-size:15px;
+  line-height:1.4; margin-top:1px; }
+.case:hover .case-name span { background:linear-gradient(transparent 60%, var(--marker) 60%, var(--marker) 92%, transparent 92%); }
+.case-name span { padding:0 1px; }
+.case-from { display:block; font-size:12.5px; color:var(--ink-dim); margin-top:1px; }
+.case-year { position:absolute; top:9px; right:9px; font-family:var(--en); font-weight:700;
+  font-size:12px; background:#fff; border:1.5px solid var(--ink); padding:0 5px; font-variant-numeric:tabular-nums; }
+
+/* ---------- 档案专访页 ---------- */
+.archive-modal { position:fixed; inset:0; z-index:50; display:flex; }
+.archive-modal[hidden] { display:none; }
+.archive-backdrop { position:absolute; inset:0; background:rgba(20,20,20,.55); }
+.archive-panel { position:relative; margin:auto; width:min(880px,94vw); max-height:90vh; overflow:auto;
+  display:grid; grid-template-columns:300px 1fr; gap:0;
+  background:var(--paper); border:2.5px solid var(--ink); box-shadow:10px 10px 0 rgba(20,20,20,.35); }
+.archive-close { position:absolute; top:10px; right:10px; z-index:2; width:36px; height:36px;
+  border:2px solid var(--ink); background:#fff; color:var(--ink); font-size:15px; cursor:pointer; }
+.archive-close:hover { background:var(--marker); }
+.archive-figure { padding:20px; border-right:1.5px solid var(--ink); }
+.archive-figure img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block;
+  border:1.5px solid var(--ink); background:#fff; padding:5px; }
+.figure-note { margin-top:16px; border:2px solid var(--ink); background:#fff; padding:10px 12px; font-size:12px; color:var(--ink-dim); }
+.figure-note b { display:block; color:var(--ink); font-size:13px; margin-bottom:2px; }
+.archive-body { padding:26px 30px 26px 26px; }
+.archive-no { font-family:var(--en); font-weight:600; font-size:12px; letter-spacing:.26em;
+  color:var(--paper); background:var(--ink); display:inline-block; padding:2px 10px; font-variant-numeric:tabular-nums; }
+.archive-body h2 { font-family:var(--serif); font-weight:900; font-size:34px; line-height:1.3; margin:10px 0 2px; }
+.archive-names { color:var(--ink-dim); font-size:13px; margin-bottom:16px; }
+.archive-names span + span::before { content:" · "; }
+.archive-facts { border:2.5px solid var(--ink); background:#fff; margin-bottom:20px; }
+.archive-facts > div { display:flex; gap:16px; padding:5px 12px; border-bottom:1.5px solid var(--ink); font-size:13.5px; }
+.archive-facts > div:last-child { border-bottom:none; }
+.archive-facts dt { color:var(--ink-dim); white-space:nowrap; min-width:4.5em; }
+.archive-facts dd { font-variant-numeric:tabular-nums; }
+.archive-section { margin-bottom:18px; }
+.archive-section h3 { font-family:var(--serif); font-weight:900; font-size:15px; margin-bottom:6px; }
+.archive-section h3 .mk { padding:0 3px; }
+.archive-section p { font-size:14.5px; }
+.archive-quote { font-family:var(--serif); font-weight:900; font-size:20px; line-height:1.6; }
+.archive-quote .mk { padding:0 3px; }
+#archive-theme-video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain;
+  background:#000; border:2px solid var(--ink); }
+.theme-song { font-size:13px; font-weight:700; margin-top:10px; }
+.theme-hint { font-size:12px; color:var(--ink-dim); margin-top:4px; }
+.theme-links { font-size:13px; margin-top:4px; }
+.archive-source { font-size:12px; color:var(--ink-dim); margin-top:18px; border-top:1.5px solid var(--ink); padding-top:10px; }
+
+/* ---------- 页脚:版权页 ---------- */
+.hall-footer { background:var(--ink); color:#D8D5CC; text-align:center; padding:36px 20px 46px; font-size:13px; }
+.footer-motto { font-family:var(--serif); font-weight:900; color:#fff; font-size:19px; margin-bottom:14px; }
+.footer-motto .mk { color:var(--ink); }
+.hall-footer a { color:#F0E68C; }
+.hall-footer p + p { margin-top:6px; }
+
+@media (max-width:760px) {
+  .hero-cols, .hall-lead { grid-template-columns:1fr; }
+  .archive-panel { grid-template-columns:1fr; }
+  .archive-figure { border-right:none; border-bottom:1.5px solid var(--ink); padding:40px 20px 18px; }
+  .archive-body { padding:0 20px 26px; }
+  .search-box { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <span class="logo en">ANIME CHARACTER MUSEUM</span>
+  <span class="issue">第 <b>1000</b> 号 · 2026年10月 · <b>免费开放</b> · 无广告</span>
+</div>
+
+<header class="hall-hero">
+  <div class="hero-kicker">
+    <span class="tag en">SPECIAL ISSUE</span>
+    <span class="hand">我们全都认识!</span>
+  </div>
+  <h1>电视机前的<span class="mk">四十七年</span>,<br>一次看完。</h1>
+  <div class="hero-cols">
+    <p class="lead">
+      一座为怀旧与热爱而建的线上展馆:这里陈列 1980 年代至今照亮荧屏的
+      <b><span id="intro-count">…</span> 位经典人物</b>,按首播年代分作五座展厅,
+      每件展品配有中文展签、主题曲与讲解词,还能生成一张可下载收藏的全息闪卡。
+      慢慢看,不着急。
+    </p>
+    <div class="datagrid" id="stats"></div>
+  </div>
+</header>
+
+<nav class="hall-nav" aria-label="展厅导航">
+  <button class="hall-tab is-active" data-hall="all"><i class="en">00</i>全部展品</button>
+  <button class="hall-tab" data-hall="80s"><i class="en">01</i>80年代馆</button>
+  <button class="hall-tab" data-hall="90s"><i class="en">02</i>90年代馆</button>
+  <button class="hall-tab" data-hall="00s"><i class="en">03</i>00年代馆</button>
+  <button class="hall-tab" data-hall="10s"><i class="en">04</i>10年代馆</button>
+  <button class="hall-tab" data-hall="20s"><i class="en">05</i>20年代馆</button>
+  <input type="search" id="search" class="search-box" autocomplete="off"
+         placeholder="检索:人物 / 作品 / 声优…" aria-label="搜索展品">
+</nav>
+
+<main><section id="halls" class="halls"></section></main>
+
+<footer class="hall-footer">
+  <p class="footer-motto">慢慢看,不着急——<span class="mk">发现一个有趣的细节,就足够了。</span></p>
+  <p>展品图片来自 <a href="https://anilist.co" rel="noopener" target="_blank">AniList</a> 公开数据库,
+     版权归各原作者、出版社与动画制作委员会所有;本馆为非商业的怀旧展览,如有异议请开 issue 即刻下架。</p>
+  <p>策展灵感来自 <a href="https://github.com/s010s/prehistoric-animal-museum" rel="noopener" target="_blank">s010s/prehistoric-animal-museum</a> ·
+     由 <a href="https://github.com/bayshier" rel="noopener" target="_blank">bayshier</a> 修建 ·
+     <a href="https://github.com/bayshier/anime-character-museum" rel="noopener" target="_blank">GitHub</a></p>
+</footer>
+
+<div class="archive-modal" id="archive" hidden>
+  <div class="archive-backdrop" data-close></div>
+  <div class="archive-panel" role="dialog" aria-modal="true" aria-labelledby="archive-name">
+    <button class="archive-close" data-close aria-label="关闭档案">✕</button>
+    <div class="archive-figure">
+      <img id="archive-img" src="" alt="">
+      <div class="figure-note">
+        <b>全息闪卡</b>
+        正式版此处为可拖拽的全息闪卡(四层视差+镭射流光),支持翻面与 PNG 下载;本初稿以静态示意。
+      </div>
+    </div>
+    <div class="archive-body">
+      <span class="archive-no en" id="archive-no"></span>
+      <h2 id="archive-name"></h2>
+      <p class="archive-names"><span id="archive-jp"></span><span id="archive-en"></span></p>
+      <dl class="archive-facts" id="archive-facts"></dl>
+      <div class="archive-section"><h3><span class="mk">观察一下</span></h3><p id="archive-feature"></p></div>
+      <div class="archive-section"><h3><span class="mk">讲解词</span></h3><p id="archive-intro"></p></div>
+      <div class="archive-section" id="archive-quote-wrap"><h3><span class="mk">名台词</span></h3><p class="archive-quote" id="archive-quote"></p></div>
+      <div class="archive-section" id="archive-theme-wrap">
+        <h3><span class="mk">主题曲</span></h3>
+        <video id="archive-theme-video" controls loop preload="auto" playsinline></video>
+        <p class="theme-song" id="archive-theme-song"></p>
+        <p class="theme-hint" id="archive-theme-hint" hidden>浏览器不允许自动出声,已静音自动播放——点视频控件解除静音。</p>
+        <p class="theme-links" id="archive-theme-links"></p>
+      </div>
+      <p class="archive-source">图片来源:<a id="archive-src" href="#" rel="noopener" target="_blank">AniList 人物页</a> · 主题曲片段来自 <a href="https://animethemes.moe" rel="noopener" target="_blank">AnimeThemes</a> 开放档案</p>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/characters.js"></script>
+<script src="../assets/themes.js"></script>
+<script>
+(function () {
+  "use strict";
+  var HALLS = [
+    { key:"80s", title:"80年代馆", sub:"HALL OF THE 1980s", no:"FEATURE 01", hot:"机器人",
+      desc:"从机器人到圣衣,从小学生到世纪末救世主——电视机前的十年热血。" },
+    { key:"90s", title:"90年代馆", sub:"HALL OF THE 1990s", no:"FEATURE 02", hot:"水手服",
+      desc:"篮球、侦探、水手服与数码世界——平成年代的群星。" },
+    { key:"00s", title:"00年代馆", sub:"HALL OF THE 2000s", no:"FEATURE 03", hot:"炼金术",
+      desc:"游戏王、火影与炼金术——平成少年的热血续章。" },
+    { key:"10s", title:"10年代馆", sub:"HALL OF THE 2010s", no:"FEATURE 04", hot:"巨人",
+      desc:"巨人、刀剑与魔法少女——网络时代的群像史诗。" },
+    { key:"20s", title:"20年代馆", sub:"HALL OF THE 2020s", no:"FEATURE 05", hot:"芙莉莲",
+      desc:"咒术、间谍、摇滚与芙莉莲——正在书写的新经典。" }
+  ];
+  var state = { hall:"all", q:"" };
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function thumbOf(src) {
+    return "../" + String(src).replace(/^exhibits\//, "exhibits/thumb/").replace(/\.jpg$/, ".webp");
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function matchChar(c, q) {
+    var hay = [c.nameZh, c.nameJp, c.nameEn, c.animeZh, c.animeEn, c.cv, c.author, c.quote].join(" ").toLowerCase();
+    return hay.indexOf(q.toLowerCase()) !== -1;
+  }
+  var EXNO = {};
+  CHARACTERS.forEach(function (c, i) { EXNO[c.id] = "EX-" + String(i + 1).padStart(2, "0"); });
+
+  function buildCase(ch, no) {
+    var btn = el("button", "case");
+    btn.setAttribute("data-char", ch.id);
+    var thumb = el("span", "case-thumb");
+    var img = el("img", "case-photo");
+    img.src = thumbOf(ch.image); img.alt = ch.nameZh + "(" + ch.animeZh + ")"; img.loading = "lazy"; img.decoding = "async";
+    thumb.appendChild(img);
+    thumb.appendChild(el("span", "case-year en", String(ch.year)));
+    btn.appendChild(thumb);
+    var cap = el("span", "case-caption");
+    cap.appendChild(el("span", "case-no en", no));
+    var name = el("span", "case-name"); var ns = el("span", "", ch.nameZh); name.appendChild(ns); cap.appendChild(name);
+    cap.appendChild(el("span", "case-from", ch.animeZh + " · " + ch.year));
+    btn.appendChild(cap);
+    btn.addEventListener("click", function () { openArchive(ch, no); });
+    return btn;
+  }
+  function renderSearch(q) {
+    var root = document.getElementById("halls");
+    var hits = CHARACTERS.filter(function (c) { return matchChar(c, q); });
+    var section = el("section", "hall-section");
+    var head = el("div", "hall-head");
+    head.appendChild(el("span", "hall-no en", "SEARCH"));
+    head.appendChild(el("h2", "hall-title", "检索结果"));
+    head.appendChild(el("span", "hall-sub en", q.toUpperCase()));
+    section.appendChild(head);
+    section.appendChild(el("p", "hall-desc", "在五座展馆的全部展品中检索(命中 " + hits.length + " 件)"));
+    section.appendChild(el("hr", "hall-rule"));
+    if (!hits.length) {
+      var empty = el("p", "search-empty");
+      empty.appendChild(document.createTextNode("没有找到与 "));
+      empty.appendChild(el("b", "", q));
+      empty.appendChild(document.createTextNode(" 相关的展品——试试「龙珠」「灌篮」「圣斗士」或人物名。"));
+      section.appendChild(empty);
+    } else {
+      var grid = el("div", "grid");
+      hits.forEach(function (c) { grid.appendChild(buildCase(c, EXNO[c.id])); });
+      section.appendChild(grid);
+    }
+    root.appendChild(section);
+  }
+  function render() {
+    var root = document.getElementById("halls");
+    root.innerHTML = "";
+    if (state.q) { renderSearch(state.q); return; }
+    HALLS.forEach(function (hall) {
+      if (state.hall !== "all" && state.hall !== hall.key) return;
+      var chars = shuffle(CHARACTERS.filter(function (c) { return c.hall === hall.key; }));
+      var section = el("section", "hall-section");
+      var head = el("div", "hall-head");
+      head.appendChild(el("span", "hall-no en", hall.no));
+      head.appendChild(el("h2", "hall-title", hall.title));
+      head.appendChild(el("span", "hall-sub en", hall.sub));
+      section.appendChild(head);
+      var lead = el("div", "hall-lead");
+      var desc = el("p", "hall-desc");
+      desc.appendChild(document.createTextNode(hall.desc + "(共 "));
+      var b = el("b", "", String(chars.length)); desc.appendChild(b);
+      desc.appendChild(document.createTextNode(" 件展品)"));
+      lead.appendChild(desc);
+      var grid = el("div", "grid");
+      chars.forEach(function (c) { grid.appendChild(buildCase(c, EXNO[c.id])); });
+      section.appendChild(lead);
+      section.appendChild(el("hr", "hall-rule"));
+      section.appendChild(grid);
+      root.appendChild(section);
+    });
+  }
+
+  /* ---------- 档案专访页 ---------- */
+  var modal = document.getElementById("archive");
+  function openArchive(ch, no) {
+    document.getElementById("archive-img").src = thumbOf(ch.image);
+    document.getElementById("archive-img").alt = ch.nameZh;
+    document.getElementById("archive-no").textContent = "展品编号 " + no;
+    document.getElementById("archive-name").textContent = ch.nameZh;
+    document.getElementById("archive-jp").textContent = ch.nameJp;
+    document.getElementById("archive-en").textContent = ch.nameEn;
+    var facts = document.getElementById("archive-facts");
+    facts.innerHTML = "";
+    [
+      ["登场作品", ch.animeZh + "(" + ch.animeEn + ")"],
+      ["首播年份", String(ch.year)],
+      ["原作者", ch.author],
+      ["配音", ch.cv || "—"]
+    ].forEach(function (row) {
+      var wrap = el("div");
+      wrap.appendChild(el("dt", "", row[0])); wrap.appendChild(el("dd", "", row[1]));
+      facts.appendChild(wrap);
+    });
+    document.getElementById("archive-feature").textContent = ch.feature;
+    document.getElementById("archive-intro").textContent = ch.intro;
+    var qWrap = document.getElementById("archive-quote-wrap");
+    qWrap.hidden = !ch.quote;
+    var qEl = document.getElementById("archive-quote");
+    qEl.innerHTML = "";
+    if (ch.quote) {
+      var mk = el("span", "mk", "「" + ch.quote + "」");
+      qEl.appendChild(mk);
+    }
+    document.getElementById("archive-src").href = ch.source;
+    fillTheme(ch);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function fillTheme(ch) {
+    var video = document.getElementById("archive-theme-video");
+    var songEl = document.getElementById("archive-theme-song");
+    var hint = document.getElementById("archive-theme-hint");
+    var linksEl = document.getElementById("archive-theme-links");
+    video.pause(); video.removeAttribute("src"); video.load();
+    hint.hidden = true; linksEl.innerHTML = "";
+    var yt = document.createElement("a");
+    yt.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(ch.animeEn + " OP theme");
+    yt.target = "_blank"; yt.rel = "noopener"; yt.textContent = "去 YouTube 搜完整版";
+    linksEl.appendChild(yt);
+    var theme = (typeof THEMES !== "undefined") ? THEMES[ch.animeKey] : null;
+    var t = theme && (theme.op || theme.ed);
+    if (!t) { songEl.textContent = "暂无可内嵌曲目,欢迎从上方链接试听。"; return; }
+    video.src = t.video;
+    songEl.textContent = (theme.op ? "OP" : "ED") + " · " + t.title;
+    video.muted = false;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { video.muted = true; video.play().catch(function () {}); hint.hidden = false; });
+  }
+  function closeArchive() { modal.hidden = true; document.body.style.overflow = ""; }
+  modal.addEventListener("click", function (e) { if (e.target.hasAttribute("data-close")) closeArchive(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeArchive(); });
+
+  document.querySelectorAll(".hall-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll(".hall-tab").forEach(function (t) { t.classList.remove("is-active"); });
+      tab.classList.add("is-active");
+      state.hall = tab.getAttribute("data-hall");
+      render();
+      window.scrollTo({ top:0, behavior:"smooth" });
+    });
+  });
+  function stats() {
+    var box = document.getElementById("stats");
+    var halls = {}, animes = {};
+    CHARACTERS.forEach(function (c) { halls[c.hall] = 1; animes[c.animeKey] = 1; });
+    var rows = [
+      ["展品", CHARACTERS.length, true],
+      ["作品", Object.keys(animes).length, false],
+      ["展厅", Object.keys(halls).length, false],
+      ["年代跨度", "1980 –", false]
+    ];
+    rows.forEach(function (r) {
+      var div = el("div");
+      div.appendChild(el("span", "k", r[0]));
+      var v = el("span", "v en" + (r[2] ? " hot" : ""), String(r[1]));
+      div.appendChild(v);
+      box.appendChild(div);
+    });
+    document.getElementById("intro-count").textContent = String(CHARACTERS.length);
+  }
+  var searchBox = document.getElementById("search");
+  var debounceTimer = null;
+  searchBox.addEventListener("input", function () {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(function () { state.q = searchBox.value.trim(); render(); }, 150);
+  });
+  stats();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -63,10 +63,14 @@
     var root = document.getElementById("halls");
     var hits = CHARACTERS.filter(function (c) { return matchChar(c, q); });
     var section = el("section", "hall-section");
-    var title = el("h2", "hall-title", "🔍 搜索结果");
+    var head = el("div", "hall-head");
+    head.appendChild(el("span", "hall-no", "SEARCH"));
+    var title = el("h2", "hall-title", "检索结果");
     title.appendChild(el("small", "", q.toUpperCase()));
-    section.appendChild(title);
+    head.appendChild(title);
+    section.appendChild(head);
     section.appendChild(el("p", "hall-desc", "在五座展馆的全部展品中检索（命中 " + hits.length + " 件）"));
+    section.appendChild(el("hr", "hall-rule"));
     if (!hits.length) {
       var empty = el("p", "search-empty");
       empty.appendChild(document.createTextNode("没有找到与 "));
@@ -100,12 +104,10 @@
     img.src = thumbOf(ch.image); img.alt = ch.nameZh + "（" + ch.animeZh + "）"; img.loading = "lazy"; img.decoding = "async";
     thumb.appendChild(img);
     thumb.appendChild(el("span", "case-no", no));
-    var scrim = el("span", "case-scrim");
-    scrim.appendChild(el("span", "case-name", ch.nameZh));
-    scrim.appendChild(el("span", "case-from", ch.animeZh + " · " + ch.year));
-    thumb.appendChild(scrim);
+    thumb.appendChild(el("span", "case-hall", ch.year));
     btn.appendChild(thumb);
-    btn.appendChild(el("span", "case-hall", ch.year));
+    btn.appendChild(el("span", "case-name", ch.nameZh));
+    btn.appendChild(el("span", "case-from", ch.animeZh + " · " + ch.year));
 
     btn.addEventListener("click", function () { openArchive(ch, no); });
     return btn;
@@ -121,10 +123,20 @@
       if (state.hall !== "all" && state.hall !== hall.key) return;
       var chars = shuffle(CHARACTERS.filter(function (c) { return c.hall === hall.key; }));
       var section = el("section", "hall-section");
+      var head = el("div", "hall-head");
+      var noMap = { "80s": "HALL 01", "90s": "HALL 02", "00s": "HALL 03", "10s": "HALL 04", "20s": "HALL 05" };
+      head.appendChild(el("span", "hall-no", noMap[hall.key] || "HALL"));
       var title = el("h2", "hall-title", hall.title);
       title.appendChild(el("small", "", hall.sub));
-      section.appendChild(title);
-      section.appendChild(el("p", "hall-desc", hall.desc + "（" + chars.length + " 件展品）"));
+      head.appendChild(title);
+      section.appendChild(head);
+
+      var desc = el("p", "hall-desc");
+      desc.appendChild(document.createTextNode(hall.desc + "（共 "));
+      desc.appendChild(el("b", "hall-count", String(chars.length)));
+      desc.appendChild(document.createTextNode(" 件展品）"));
+      section.appendChild(desc);
+      section.appendChild(el("hr", "hall-rule"));
 
       var grid = el("div", "grid");
       chars.forEach(function (c) { grid.appendChild(buildCase(c, EXNO[c.id])); });
